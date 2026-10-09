@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tab Merger</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <img class="brand-mark" src="assets/icon-128.png" alt="" />
+        <div>
+          <p class="eyebrow">TAB MERGER</p>
+          <h1>Ukliď si panely</h1>
+        </div>
+      </header>
+
+      <section class="capture-card" aria-labelledby="capture-title">
+        <div class="capture-copy">
+          <span class="count-badge" id="group-count" aria-live="polite">…</span>
+          <div>
+            <h2 id="capture-title">Možnosti sloučení</h2>
+            <p id="capture-description">Hledám stejné domény v tomto okně.</p>
+          </div>
+        </div>
+
+        <div class="option-toolbar">
+          <span id="selected-summary">Načítám…</span>
+          <button id="select-all" class="text-button" type="button">Vybrat vše</button>
+        </div>
+
+        <div id="merge-options" class="merge-options" aria-live="polite"></div>
+
+        <button class="primary-button" id="save-button" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"></path>
+          </svg>
+          <span data-button-label>Uložit a seskupit</span>
+        </button>
+        <p class="hint">Každá vybraná doména vytvoří vlastní skupinu.</p>
+      </section>
+
+      <section class="capture-card group-merge-card" id="group-merge-card" aria-labelledby="group-merge-title">
+        <div class="capture-copy">
+          <span class="count-badge" id="duplicate-count" aria-live="polite">0</span>
+          <div>
+            <h2 id="group-merge-title">Duplicitní skupiny</h2>
+            <p id="group-merge-description">Hledám skupiny se stejným názvem.</p>
+          </div>
+        </div>
+
+        <div id="group-options" class="merge-options" aria-live="polite"></div>
+
+        <button class="primary-button" id="merge-groups-button" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 4v5a4 4 0 0 0 4 4h8M18 13l-3-3M18 13l-3 3M6 20v-3"></path>
+          </svg>
+          <span data-button-label>Sloučit skupiny</span>
+        </button>
+      </section>
+
+      <div class="section-heading">
+        <h2>Uložené relace</h2>
+        <span id="session-count"></span>
+      </div>
+
+      <section id="sessions" class="sessions" aria-live="polite"></section>
+
+      <footer>
+        Uloženo jen v tomto prohlížeči
+        <span aria-hidden="true">·</span>
+        Bez účtu a cloudu
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
